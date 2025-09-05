@@ -105,6 +105,18 @@ It stores user chat history, supports multiple sessions, and includes background
     python manage.py createsuperuser
     ```
 
+
+5. **Create a superuser (As admin login -Optional)**
+Create .env file:
+    ```bash
+    SECRET_KEY=your_secret_key
+    DEBUG=True
+    OPENAI_API_KEY=your_openai_api_key
+
+    ```
+
+
+
 5. **Apply migrations**
     ```bash
     python manage.py migrate
@@ -117,3 +129,35 @@ It stores user chat history, supports multiple sessions, and includes background
 
 7. **Access the project:**
     Open your browser and go to `http://127.0.0.1:8000/`<br>
+
+---
+
+## Require Question Answer
+### RAG Pipeline
+I used embeddings with a vector DB to retrieve relevant documents, then passed them into GPT-3 for grounded responses. Retrieval ensures accuracy and reduces hallucination.
+
+### Database & Models
+PostgreSQL with normalized models: **User**, **ChatSession**, **Message**. This keeps history organized and scalable.
+
+### Authentication (JWT)
+JWT for login, with access + refresh tokens. Passwords hashed with **bcrypt**, tokens secured with expiry, rotation, and **HTTP-only cookies**.
+
+### Response Generation
+Retrieved docs are injected into the GPT-3 prompt, and the model generates context-aware answers, stored in DB.
+
+### Background Tasks
+Used **Celery/Redis** to clean old chat history daily, keeping DB light.
+
+### Testing
+- Unit tests for auth  
+- Integration tests for chat flow  
+- Load tests for performance  
+- Security checks for token tampering  
+
+### External Services
+Integrated **GPT-3 API**, **PostgreSQL**, and a vector DB (**FAISS/Pinecone**). Configured with **Docker** and **env vars**.
+
+### Future Expansion
+- Real-time knowledge updates  
+- Multi-user sessions with **WebSockets**  
+- Live data integrations  
