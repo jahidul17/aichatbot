@@ -81,7 +81,7 @@ It stores user chat history, supports multiple sessions, and includes background
 
 1. **Clone the repository**
     ```bash
-    git clone https://github.com/jahidul17/aichatbot.git
+    git clone https://github.com/thezahidul/aichatbot.git
     cd aichatbot
     ```
 
